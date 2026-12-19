@@ -6,7 +6,7 @@
 
 ### PDD百亿补贴会员打卡
 
-自动获取 CK，每天 08:18 自动打卡（打卡时间可在模块设置里改），抽奖日跳过。抓取 CK 和 CK 通知都有开关，原作者 ZenmoFeiShi（TG@ZenMoFiShi），Egern版改写 BURGERKIM。
+自动获取 CK，每天 08:18 自动打卡（打卡时间可在模块设置里改），抽奖日跳过。抓取 CK 和 CK 通知都有开关，原作者 [怎么肥事](https://github.com/ZenmoFeiShi/Qx)，Egern版改写 [BURGERKIM](https://github.com/Ngsailam/egern-scripts)。
 
 模块地址：`https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/pdd/pdd.yaml`
 

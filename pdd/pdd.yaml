@@ -2,7 +2,7 @@ name: PDD百亿补贴会员打卡
 description: |-
   每日自动打卡（抽奖日跳过）｜Egern原生版
   打开拼多多百亿补贴会员打卡页即可获取CK.
-  支持开关CK获取，可自定义打卡时间。原作者：ZenmoFeiShi（TG@ZenMoFiShi），Egern版改写：BURGERKIM。
+  支持开关CK获取，可自定义打卡时间。原作者：怎么肥事 https://github.com/ZenmoFeiShi/Qx，Egern版改写：BURGERKIM https://github.com/Ngsailam/egern-scripts
 compat_arguments:
   sign_cron: '18 8 * * *'
 compat_arguments_schema:

@@ -12,8 +12,3 @@
 
 安装：Egern → 工具 → 模块 → +，填入上面的地址并启用；确认 MITM 证书已安装并完全信任，然后打开拼多多百亿补贴会员打卡页，等「CK 获取成功」通知。之后可在模块编辑页关掉「抓取 CK」，打开拼多多就不会再弹通知。
 
-### Zhihu 去广告
-
-知乎去广告模块（原作者杏九，Egern 原生版）：
-
-`https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/zhihu/zhihu.yaml`

@@ -1,0 +1,418 @@
+name: Zhihu 去广告
+description: |-
+  移除开屏/首页Banner/信息流/搜索/回答等全场景广告，58 项细分开关。
+  true=隐藏、false=恢复，与知乎 App 内「Zhihu」开关面板双向同步，修改后重启知乎 App。
+env:
+  homeClub: 'true'
+  homeFollow: 'false'
+  homeHot: 'true'
+  homeAudio: 'true'
+  homeSbRing: 'false'
+  sPreset: 'true'
+  sGuess: 'true'
+  sHot: 'true'
+  sAI: 'true'
+  sVoiceHold: 'true'
+  sVoiceBar: 'true'
+  sRelSearch: 'true'
+  sAlsoSearch: 'true'
+  sRelAnswer: 'true'
+  flContact: 'true'
+  flRecFollow: 'true'
+  flRecFeed: 'true'
+  ansClub: 'true'
+  ansSearch: 'true'
+  ansFloatSearch: 'true'
+  ansGift: 'true'
+  ansCol: 'true'
+  ansHotCmt: 'true'
+  ansAudio: 'true'
+  ansAISummary: 'true'
+  ansNext: 'true'
+  ansNextAll: 'false'
+  pinSearch: 'true'
+  pinRelRec: 'true'
+  cmtDiscuss: 'true'
+  cmtAuthor: 'true'
+  cmtSurvey: 'true'
+  mcSvip: 'true'
+  mcKvip: 'true'
+  mcRecent: 'true'
+  mcBookshelf: 'true'
+  mcGalaxy: 'true'
+  mcRing: 'true'
+  mineInsp: 'true'
+  mineCreate: 'false'
+  mineComment: 'false'
+  mineVote: 'false'
+  mineFav: 'false'
+  mineFollow: 'false'
+  sbChallenge: 'true'
+  sbCreator: 'true'
+  sbShelf: 'true'
+  sbWallet: 'true'
+  sbCourse: 'true'
+  sbYanxuan: 'true'
+  sbCoupon: 'true'
+  sbMall: 'true'
+  sbVipGift: 'true'
+  sbConsult: 'true'
+  sbAIWorks: 'true'
+  sbYearly: 'true'
+  sbCoin: 'true'
+  sbCloud: 'true'
+env_schema:
+  homeClub:
+    name: homeClub
+    options:
+    - 'true'
+    - 'false'
+  homeFollow:
+    name: homeFollow
+    options:
+    - 'true'
+    - 'false'
+  homeHot:
+    name: homeHot
+    options:
+    - 'true'
+    - 'false'
+  homeAudio:
+    name: homeAudio
+    options:
+    - 'true'
+    - 'false'
+  homeSbRing:
+    name: homeSbRing
+    options:
+    - 'true'
+    - 'false'
+  sPreset:
+    name: sPreset
+    options:
+    - 'true'
+    - 'false'
+  sGuess:
+    name: sGuess
+    options:
+    - 'true'
+    - 'false'
+  sHot:
+    name: sHot
+    options:
+    - 'true'
+    - 'false'
+  sAI:
+    name: sAI
+    options:
+    - 'true'
+    - 'false'
+  sVoiceHold:
+    name: sVoiceHold
+    options:
+    - 'true'
+    - 'false'
+  sVoiceBar:
+    name: sVoiceBar
+    options:
+    - 'true'
+    - 'false'
+  sRelSearch:
+    name: sRelSearch
+    options:
+    - 'true'
+    - 'false'
+  sAlsoSearch:
+    name: sAlsoSearch
+    options:
+    - 'true'
+    - 'false'
+  sRelAnswer:
+    name: sRelAnswer
+    options:
+    - 'true'
+    - 'false'
+  flContact:
+    name: flContact
+    options:
+    - 'true'
+    - 'false'
+  flRecFollow:
+    name: flRecFollow
+    options:
+    - 'true'
+    - 'false'
+  flRecFeed:
+    name: flRecFeed
+    options:
+    - 'true'
+    - 'false'
+  ansClub:
+    name: ansClub
+    options:
+    - 'true'
+    - 'false'
+  ansSearch:
+    name: ansSearch
+    options:
+    - 'true'
+    - 'false'
+  ansFloatSearch:
+    name: ansFloatSearch
+    options:
+    - 'true'
+    - 'false'
+  ansGift:
+    name: ansGift
+    options:
+    - 'true'
+    - 'false'
+  ansCol:
+    name: ansCol
+    options:
+    - 'true'
+    - 'false'
+  ansHotCmt:
+    name: ansHotCmt
+    options:
+    - 'true'
+    - 'false'
+  ansAudio:
+    name: ansAudio
+    options:
+    - 'true'
+    - 'false'
+  ansAISummary:
+    name: ansAISummary
+    options:
+    - 'true'
+    - 'false'
+  ansNext:
+    name: ansNext
+    options:
+    - 'true'
+    - 'false'
+  ansNextAll:
+    name: ansNextAll
+    options:
+    - 'true'
+    - 'false'
+  pinSearch:
+    name: pinSearch
+    options:
+    - 'true'
+    - 'false'
+  pinRelRec:
+    name: pinRelRec
+    options:
+    - 'true'
+    - 'false'
+  cmtDiscuss:
+    name: cmtDiscuss
+    options:
+    - 'true'
+    - 'false'
+  cmtAuthor:
+    name: cmtAuthor
+    options:
+    - 'true'
+    - 'false'
+  cmtSurvey:
+    name: cmtSurvey
+    options:
+    - 'true'
+    - 'false'
+  mcSvip:
+    name: mcSvip
+    options:
+    - 'true'
+    - 'false'
+  mcKvip:
+    name: mcKvip
+    options:
+    - 'true'
+    - 'false'
+  mcRecent:
+    name: mcRecent
+    options:
+    - 'true'
+    - 'false'
+  mcBookshelf:
+    name: mcBookshelf
+    options:
+    - 'true'
+    - 'false'
+  mcGalaxy:
+    name: mcGalaxy
+    options:
+    - 'true'
+    - 'false'
+  mcRing:
+    name: mcRing
+    options:
+    - 'true'
+    - 'false'
+  mineInsp:
+    name: mineInsp
+    options:
+    - 'true'
+    - 'false'
+  mineCreate:
+    name: mineCreate
+    options:
+    - 'true'
+    - 'false'
+  mineComment:
+    name: mineComment
+    options:
+    - 'true'
+    - 'false'
+  mineVote:
+    name: mineVote
+    options:
+    - 'true'
+    - 'false'
+  mineFav:
+    name: mineFav
+    options:
+    - 'true'
+    - 'false'
+  mineFollow:
+    name: mineFollow
+    options:
+    - 'true'
+    - 'false'
+  sbChallenge:
+    name: sbChallenge
+    options:
+    - 'true'
+    - 'false'
+  sbCreator:
+    name: sbCreator
+    options:
+    - 'true'
+    - 'false'
+  sbShelf:
+    name: sbShelf
+    options:
+    - 'true'
+    - 'false'
+  sbWallet:
+    name: sbWallet
+    options:
+    - 'true'
+    - 'false'
+  sbCourse:
+    name: sbCourse
+    options:
+    - 'true'
+    - 'false'
+  sbYanxuan:
+    name: sbYanxuan
+    options:
+    - 'true'
+    - 'false'
+  sbCoupon:
+    name: sbCoupon
+    options:
+    - 'true'
+    - 'false'
+  sbMall:
+    name: sbMall
+    options:
+    - 'true'
+    - 'false'
+  sbVipGift:
+    name: sbVipGift
+    options:
+    - 'true'
+    - 'false'
+  sbConsult:
+    name: sbConsult
+    options:
+    - 'true'
+    - 'false'
+  sbAIWorks:
+    name: sbAIWorks
+    options:
+    - 'true'
+    - 'false'
+  sbYearly:
+    name: sbYearly
+    options:
+    - 'true'
+    - 'false'
+  sbCoin:
+    name: sbCoin
+    options:
+    - 'true'
+    - 'false'
+  sbCloud:
+    name: sbCloud
+    options:
+    - 'true'
+    - 'false'
+author: 杏九
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/07/14/06/0714065f-9380-dc39-6978-f8f12e9b6c63/AppIcon-0-0-1x_U007emarketing-0-7-0-sRGB-85-220.png/512x512bb.jpg
+dns: {}
+
+scriptings:
+  - http_request:
+      name: '知乎开关面板'
+      match: '^https://www\.zhihu\.com/zhihu-clean-settings'
+      script_url: 'https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/zhihu/zhihu.js'
+      timeout: 30
+  - http_request:
+      name: '知乎侧边栏极速响应'
+      match: '^https://api\.zhihu\.com/people/sidebar_card(\?|$)'
+      script_url: 'https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/zhihu/zhihu.js'
+      timeout: 30
+  - http_request:
+      name: '知乎极速去广告与搜索'
+      match: '^https://(api|page-info)\.zhihu\.com/(commercial_api/(launch_v2|real_time_launch_v2|real_time_second_floor_v2|real_time_pull_refresh_v2|app_float_layer|search_eggs|banners_v3/(app_topstory_banner|app_float_corner)|(answer|article)/\d+/bottom-v2)|ad-style-service/request|me/guides|guide_center/strategy|slytherin/(plus_panel_v2|scene/coupon_countdown|scenes/material)|event-center/recommend/window|content-promotion/super-coupon/remind|members/[^/]+/medal_windows|unlimited/go/my_card/all|related_recommend/feed/waterfall|search/(preset_words|recommend_query/v2(/tabs)?|hot_search))(\?|$)'
+      script_url: 'https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/zhihu/zhihu.js'
+      timeout: 30
+  - http_response:
+      name: '知乎首页侧边栏'
+      match: '^https://api\.zhihu\.com/unify-consumption/convenient_entrance_panel(\?|$)'
+      script_url: 'https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/zhihu/zhihu.js'
+      timeout: 30
+      body_required: true
+      max_size: -1
+  - http_response:
+      name: '知乎实验配置'
+      match: '^https://api\.zhihu\.com/lab/api/config(\?|$)'
+      script_url: 'https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/zhihu/zhihu.js'
+      timeout: 30
+      body_required: true
+      max_size: -1
+      binary_body: true
+  - http_response:
+      name: '知乎云端配置'
+      match: '^https://m-cloud\.zhihu\.com/api/cloud/zhihu/config/all(\?|$)'
+      script_url: 'https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/zhihu/zhihu.js'
+      timeout: 30
+      body_required: true
+      max_size: -1
+  - http_response:
+      name: '知乎我的页面'
+      match: '^https://api\.zhihu\.com/(unlimited/go/my_card/all|people/[^/]+/profile(/tab)?)(\?|$)'
+      script_url: 'https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/zhihu/zhihu.js'
+      timeout: 30
+      body_required: true
+      max_size: -1
+  - http_response:
+      name: '知乎内容净化'
+      match: '^https://(api|page-info|www)\.zhihu\.com/(topstory/recommend|root/tab/v2|search/tabs|api/v4/search/clicked_recommendation|search_v3|moments/contacts|moments_v3|(answers|articles|pins)/v2/\d+|(simple-)?next-render|comment_v5/[^/]+/\d+/(list-headers|root_comment))(\?|$)'
+      script_url: 'https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/zhihu/zhihu.js'
+      timeout: 30
+      body_required: true
+      max_size: -1
+
+mitm:
+  hostnames:
+    includes:
+      - api.zhihu.com
+      - page-info.zhihu.com
+      - m-cloud.zhihu.com
+      - www.zhihu.com

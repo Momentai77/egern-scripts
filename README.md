@@ -14,6 +14,6 @@
 
 ### Zhihu 去广告
 
-知乎去广告模块（原作者杏九，Egern 可直接导入 Surge 格式模块）：
+知乎去广告模块（原作者杏九，Egern 原生版）：
 
-`https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/zhihu/zhihu.sgmodule`
+`https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/zhihu/zhihu.yaml`

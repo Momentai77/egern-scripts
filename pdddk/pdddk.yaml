@@ -1,18 +1,19 @@
 name: "拼多多打卡"
 description: "自动获取 CK，每日 08:18 自动打卡（抽奖日跳过）"
 
+env:
+  CK_CAPTURE: "true"
+  CK_NOTIFY: "true"
 env_schema:
   CK_CAPTURE:
     name: "抓取 CK"
     description: "关闭后不再抓取/更新登录凭证，只保留每日打卡"
-    default_value: "true"
     options:
       - "true"
       - "false"
   CK_NOTIFY:
     name: "CK 通知"
     description: "第一次抓到 CK 时是否弹通知"
-    default_value: "true"
     options:
       - "true"
       - "false"

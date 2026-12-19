@@ -1,0 +1,14 @@
+name: Zhihu 测试
+description: 脚本连通性测试
+author: BURGERKIM
+dns: {}
+scriptings:
+  - http_request:
+      name: 'Zhihu Ping'
+      match: 'api.zhihu.com'
+      script_url: 'https://cdn.jsdelivr.net/gh/Ngsailam/egern-scripts@main/zhihu/ping.js'
+      timeout: 60
+mitm:
+  hostnames:
+    includes:
+      - api.zhihu.com

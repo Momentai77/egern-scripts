@@ -113,7 +113,7 @@ function capture(ctx) {
   if (dirty) {
     st.updatedAt = Date.now();
     save(ctx, st);
-    if (st.token && !oldToken) {
+    if (st.token && !oldToken && String((ctx.env || {}).CK_NOTIFY || "true") !== "false") {
       notify(ctx, "CK 获取成功", "登录凭证已自动保存，每日自动打卡");
     }
   }
@@ -403,6 +403,7 @@ async function cron(ctx) {
 
 export default async function (ctx) {
   if (ctx.request) {
+    if (String((ctx.env || {}).CK_CAPTURE || "true") === "false") return;
     try {
       capture(ctx);
     } catch (e) {

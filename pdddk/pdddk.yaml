@@ -1,0 +1,20 @@
+name: "拼多多打卡"
+description: "自动获取 CK，每日 08:18 自动打卡（抽奖日跳过）"
+
+scriptings:
+  - http_request:
+      name: "拼多多打卡-抓CK"
+      match: "^https://(m\\.pinduoduo\\.net/|api\\.pinduoduo\\.com/api/|mobile\\.yangkeduo\\.com/)"
+      script_url: "https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/pdddk/pdddk.js"
+      timeout: 30
+  - schedule:
+      name: "拼多多打卡"
+      cron: "18 8 * * *"
+      script_url: "https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/pdddk/pdddk.js"
+      timeout: 60
+
+mitm:
+  hostnames:
+    - "m.pinduoduo.net"
+    - "api.pinduoduo.com"
+    - "mobile.yangkeduo.com"

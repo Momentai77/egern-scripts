@@ -27,6 +27,7 @@ env_schema:
     - 'true'
     - 'false'
 author: taiyi
+icon: https://raw.githubusercontent.com/luoshenseeker/PDD_order_exporter/master/icon.png
 dns: {}
 
 scriptings:

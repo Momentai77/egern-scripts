@@ -6,7 +6,7 @@
 
 ### PDD Check-in
 
-自动获取 CK，每天 08:18 自动打卡（打卡时间可在模块设置里改），抽奖日跳过。抓取 CK 和 CK 通知都有开关，作者 BURGERKIM。
+自动获取 CK，每天 08:18 自动打卡（打卡时间可在模块设置里改），抽奖日跳过。抓取 CK 和 CK 通知都有开关，原作者 ZenmoFeiShi（TG@ZenMoFiShi），Egern版改写 BURGERKIM。
 
 模块地址：`https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/pdd/pdd.yaml`
 

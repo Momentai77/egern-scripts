@@ -1,4 +1,4 @@
-name: PDD Check-in
+name: PDD百亿补贴会员打卡
 description: |-
   每日自动打卡（抽奖日跳过）｜Egern原生版
   打开拼多多百亿补贴会员打卡页即可获取CK.
@@ -32,12 +32,12 @@ dns: {}
 
 scriptings:
   - http_request:
-      name: 'PDD Check-in [CK]'
+      name: 'PDD百亿补贴会员打卡 [CK]'
       match: '^https://(m\.pinduoduo\.net/|api\.pinduoduo\.com/api/|mobile\.yangkeduo\.com/)'
       script_url: 'https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/pdd/pdd.js'
       timeout: 30
   - schedule:
-      name: 'PDD Check-in [Sign]'
+      name: 'PDD百亿补贴会员打卡 [Sign]'
       cron: '{{{sign_cron}}}'
       script_url: 'https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/pdd/pdd.js'
       timeout: 60

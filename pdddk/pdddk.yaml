@@ -1,5 +1,13 @@
 name: "拼多多打卡"
-description: "自动获取 CK，每日 08:18 自动打卡（抽奖日跳过）"
+description: "自动获取 CK，每日自动打卡（抽奖日跳过）。支持开关抓 CK，可自定义打卡时间。"
+
+compat_arguments:
+  sign_cron: "18 8 * * *"
+compat_arguments_schema:
+  sign_cron:
+    name: "打卡时间"
+    description: "Cron 表达式，默认每天 08:18 打卡"
+    default_value: "18 8 * * *"
 
 env:
   CK_CAPTURE: "true"
@@ -26,7 +34,7 @@ scriptings:
       timeout: 30
   - schedule:
       name: "拼多多打卡"
-      cron: "18 8 * * *"
+      cron: "{{{sign_cron}}}"
       script_url: "https://raw.githubusercontent.com/Ngsailam/egern-scripts/main/pdddk/pdddk.js"
       timeout: 60
 

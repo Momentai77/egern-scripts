@@ -63,292 +63,292 @@ env:
   sbCloud: 'true'
 env_schema:
   homeClub:
-    name: homeClub
+    name: 首页-圈子
     options:
     - 'true'
     - 'false'
   homeFollow:
-    name: homeFollow
+    name: 首页-关注
     options:
     - 'true'
     - 'false'
   homeHot:
-    name: homeHot
+    name: 首页-热榜
     options:
     - 'true'
     - 'false'
   homeAudio:
-    name: homeAudio
+    name: 首页-听书
     options:
     - 'true'
     - 'false'
   homeSbRing:
-    name: homeSbRing
+    name: 首页侧边栏-铃铛
     options:
     - 'true'
     - 'false'
   sPreset:
-    name: sPreset
+    name: 搜索-预设词
     options:
     - 'true'
     - 'false'
   sGuess:
-    name: sGuess
+    name: 搜索-猜你想搜
     options:
     - 'true'
     - 'false'
   sHot:
-    name: sHot
+    name: 搜索-热搜
     options:
     - 'true'
     - 'false'
   sAI:
-    name: sAI
+    name: 搜索-AI
     options:
     - 'true'
     - 'false'
   sVoiceHold:
-    name: sVoiceHold
+    name: 搜索-语音长按
     options:
     - 'true'
     - 'false'
   sVoiceBar:
-    name: sVoiceBar
+    name: 搜索-语音条
     options:
     - 'true'
     - 'false'
   sRelSearch:
-    name: sRelSearch
+    name: 搜索-相关搜索
     options:
     - 'true'
     - 'false'
   sAlsoSearch:
-    name: sAlsoSearch
+    name: 搜索-大家还在搜
     options:
     - 'true'
     - 'false'
   sRelAnswer:
-    name: sRelAnswer
+    name: 搜索-相关回答
     options:
     - 'true'
     - 'false'
   flContact:
-    name: flContact
+    name: 关注-联系人
     options:
     - 'true'
     - 'false'
   flRecFollow:
-    name: flRecFollow
+    name: 关注-推荐关注
     options:
     - 'true'
     - 'false'
   flRecFeed:
-    name: flRecFeed
+    name: 关注-推荐动态
     options:
     - 'true'
     - 'false'
   ansClub:
-    name: ansClub
+    name: 回答-圈子
     options:
     - 'true'
     - 'false'
   ansSearch:
-    name: ansSearch
+    name: 回答-搜索
     options:
     - 'true'
     - 'false'
   ansFloatSearch:
-    name: ansFloatSearch
+    name: 回答-悬浮搜索
     options:
     - 'true'
     - 'false'
   ansGift:
-    name: ansGift
+    name: 回答-礼物
     options:
     - 'true'
     - 'false'
   ansCol:
-    name: ansCol
+    name: 回答-专栏
     options:
     - 'true'
     - 'false'
   ansHotCmt:
-    name: ansHotCmt
+    name: 回答-热评
     options:
     - 'true'
     - 'false'
   ansAudio:
-    name: ansAudio
+    name: 回答-听书
     options:
     - 'true'
     - 'false'
   ansAISummary:
-    name: ansAISummary
+    name: 回答-AI总结
     options:
     - 'true'
     - 'false'
   ansNext:
-    name: ansNext
+    name: 回答-下一个
     options:
     - 'true'
     - 'false'
   ansNextAll:
-    name: ansNextAll
+    name: 回答-全部下一个
     options:
     - 'true'
     - 'false'
   pinSearch:
-    name: pinSearch
+    name: 想法-搜索
     options:
     - 'true'
     - 'false'
   pinRelRec:
-    name: pinRelRec
+    name: 想法-相关推荐
     options:
     - 'true'
     - 'false'
   cmtDiscuss:
-    name: cmtDiscuss
+    name: 评论-讨论
     options:
     - 'true'
     - 'false'
   cmtAuthor:
-    name: cmtAuthor
+    name: 评论-作者
     options:
     - 'true'
     - 'false'
   cmtSurvey:
-    name: cmtSurvey
+    name: 评论-问卷
     options:
     - 'true'
     - 'false'
   mcSvip:
-    name: mcSvip
+    name: 我的卡片-盐选会员
     options:
     - 'true'
     - 'false'
   mcKvip:
-    name: mcKvip
+    name: 我的卡片-K会员
     options:
     - 'true'
     - 'false'
   mcRecent:
-    name: mcRecent
+    name: 我的卡片-最近
     options:
     - 'true'
     - 'false'
   mcBookshelf:
-    name: mcBookshelf
+    name: 我的卡片-书架
     options:
     - 'true'
     - 'false'
   mcGalaxy:
-    name: mcGalaxy
+    name: 我的卡片-星球
     options:
     - 'true'
     - 'false'
   mcRing:
-    name: mcRing
+    name: 我的卡片-铃铛
     options:
     - 'true'
     - 'false'
   mineInsp:
-    name: mineInsp
+    name: 我的-灵感
     options:
     - 'true'
     - 'false'
   mineCreate:
-    name: mineCreate
+    name: 我的-创作
     options:
     - 'true'
     - 'false'
   mineComment:
-    name: mineComment
+    name: 我的-评论
     options:
     - 'true'
     - 'false'
   mineVote:
-    name: mineVote
+    name: 我的-赞同
     options:
     - 'true'
     - 'false'
   mineFav:
-    name: mineFav
+    name: 我的-收藏
     options:
     - 'true'
     - 'false'
   mineFollow:
-    name: mineFollow
+    name: 我的-关注
     options:
     - 'true'
     - 'false'
   sbChallenge:
-    name: sbChallenge
+    name: 侧边栏-挑战
     options:
     - 'true'
     - 'false'
   sbCreator:
-    name: sbCreator
+    name: 侧边栏-创作者
     options:
     - 'true'
     - 'false'
   sbShelf:
-    name: sbShelf
+    name: 侧边栏-书架
     options:
     - 'true'
     - 'false'
   sbWallet:
-    name: sbWallet
+    name: 侧边栏-钱包
     options:
     - 'true'
     - 'false'
   sbCourse:
-    name: sbCourse
+    name: 侧边栏-课程
     options:
     - 'true'
     - 'false'
   sbYanxuan:
-    name: sbYanxuan
+    name: 侧边栏-盐选
     options:
     - 'true'
     - 'false'
   sbCoupon:
-    name: sbCoupon
+    name: 侧边栏-优惠券
     options:
     - 'true'
     - 'false'
   sbMall:
-    name: sbMall
+    name: 侧边栏-商城
     options:
     - 'true'
     - 'false'
   sbVipGift:
-    name: sbVipGift
+    name: 侧边栏-会员礼包
     options:
     - 'true'
     - 'false'
   sbConsult:
-    name: sbConsult
+    name: 侧边栏-咨询
     options:
     - 'true'
     - 'false'
   sbAIWorks:
-    name: sbAIWorks
+    name: 侧边栏-AI作品
     options:
     - 'true'
     - 'false'
   sbYearly:
-    name: sbYearly
+    name: 侧边栏-年度
     options:
     - 'true'
     - 'false'
   sbCoin:
-    name: sbCoin
+    name: 侧边栏-知乎币
     options:
     - 'true'
     - 'false'
   sbCloud:
-    name: sbCloud
+    name: 侧边栏-云端
     options:
     - 'true'
     - 'false'

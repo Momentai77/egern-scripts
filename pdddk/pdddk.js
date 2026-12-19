@@ -113,8 +113,8 @@ function capture(ctx) {
   if (dirty) {
     st.updatedAt = Date.now();
     save(ctx, st);
-    if (st.token && st.token !== oldToken) {
-      notify(ctx, oldToken ? "CK 已更新" : "CK 获取成功", "登录凭证已自动保存，每日自动打卡");
+    if (st.token && !oldToken) {
+      notify(ctx, "CK 获取成功", "登录凭证已自动保存，每日自动打卡");
     }
   }
 }

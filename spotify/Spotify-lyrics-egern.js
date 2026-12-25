@@ -109,6 +109,15 @@ export default async function (ctx) {
     } catch (_) { /* notification is best-effort */ }
   }
 
+  function notifyInjectedOnce(lineCount) {
+    try {
+      const key = "UKIX.Spotify.Lyrics.EgernV4Injected";
+      if (ctx.storage.get(key)) return;
+      ctx.storage.set(key, String(Date.now()));
+      ctx.notify({ title: "Spotify 歌词翻译已注入", body: "中文翻译 " + lineCount + " 行已写入歌词响应，去歌词翻译菜单选中文", sound: false });
+    } catch (_) { /* notification is best-effort */ }
+  }
+
   let resolveDone;
   const donePromise = new Promise((resolve) => { resolveDone = resolve; });
   const $done = (value) => resolveDone(value || {});
@@ -369,7 +378,8 @@ export default async function (ctx) {
   }
   const languageKey = lang => /^zh(?:-|$)/i.test(lang) ? "zh" : String(lang).toLowerCase();
   async function translations(id, lines, alternatives) {
-    if (!translate || alternatives.some(a => languageKey(a.language) === languageKey(target))) return null;
+    if (!translate) return null;
+    if (alternatives.some(a => languageKey(a.language) === languageKey(target))) { noteFailure("官方歌词已带中文翻译，未重复注入（菜单里应能选中文）"); return null; }
     const source = lines.map(line => line.words).join("\n"), saved = cache().tracks[id]?.translations?.[target];
     if (saved?.source === source && saved.expires > now()) return saved.lines;
     // Google collapses blank lines, so only non-empty lines are sent and
@@ -510,6 +520,7 @@ export default async function (ctx) {
       try { translated = await translations(id, native.lines, native.alternatives); } catch (error) { noteFailure(error && error.message ? error.message : String(error)); console.log("Spotify lyrics: translation unavailable"); }
       if (!translated) { if (translate && failureReason) notifyFailure(failureReason); return {}; }
       const extra = { language: languageKey(target), lines: translated };
+      notifyInjectedOnce(translated.filter(line => line.trim()).length);
       if (format === "json") {
         document.lyrics.alternatives = [...native.alternatives, extra]; document.lyrics.showTranslation = true;
         return response(utf8(JSON.stringify(document)), 200, format);
@@ -518,11 +529,11 @@ export default async function (ctx) {
       return response(join(native.top.map(f => f === native.lyric ? blob(1, payload) : f.raw)), 200, format);
     }
     const result = await external(id);
-    if (!result) return {};
+    if (!result) { if (translate) notifyFailure("官方无歌词，外部也没匹配到歌词"); return {}; }
     // Clone cached data so a request with translation disabled cannot erase it.
     const output = { ...result, alternatives: translate ? [...result.alternatives] : [] };
     if (translate) {
-      try { const translated = await translations(id, result.lines, output.alternatives); if (translated) output.alternatives.push({ language: languageKey(target), lines: translated }); else if (failureReason) notifyFailure(failureReason); }
+      try { const translated = await translations(id, result.lines, output.alternatives); if (translated) { output.alternatives.push({ language: languageKey(target), lines: translated }); notifyInjectedOnce(translated.filter(line => line.trim()).length); } else if (failureReason) notifyFailure(failureReason); }
       catch (error) { noteFailure(error && error.message ? error.message : String(error)); notifyFailure(failureReason); console.log("Spotify lyrics: translation unavailable"); }
     }
     if (format === "json") return response(utf8(JSON.stringify({ lyrics: {

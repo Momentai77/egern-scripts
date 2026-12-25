@@ -26,7 +26,7 @@ env_schema:
     - 'true'
     - 'false'
 author: TERRIERMON
-icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Action/Baidu_Tieba.png
+icon: https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/baidutieba.png
 dns: {}
 
 scriptings:

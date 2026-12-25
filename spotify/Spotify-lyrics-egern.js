@@ -6,7 +6,9 @@
 // ctx.http / ctx.storage / ctx.env / return value. Lyrics parsing,
 // protobuf injection, providers and translation logic are unchanged,
 // except translation failures now surface a reason via notification
-// (throttled) instead of failing silently. Optional env Policy forces
+// (throttled) instead of failing silently, and Google line-count
+// mismatches fall back to smaller chunks so alignment is preserved.
+// Optional env Policy forces
 // ctx.http through a named policy group; empty means follow Egern rules.
 export default async function (ctx) {
   const env = ctx.env || {};
@@ -370,22 +372,34 @@ export default async function (ctx) {
     if (!translate || alternatives.some(a => languageKey(a.language) === languageKey(target))) return null;
     const source = lines.map(line => line.words).join("\n"), saved = cache().tracks[id]?.translations?.[target];
     if (saved?.source === source && saved.expires > now()) return saved.lines;
+    // Google collapses blank lines, so only non-empty lines are sent and
+    // the results are mapped back onto the original line indexes.
+    const entries = lines.map((line, index) => ({ index, words: line.words })).filter(entry => entry.words.trim());
+    if (!entries.length) return null;
     const groups = []; let group = [], length = 0;
-    for (const line of lines) {
-      if (line.words.length > 900) { noteFailure("单行歌词超过 900 字符，跳过翻译"); return null; }
-      if (length + line.words.length > 900 && group.length) { groups.push(group); group = []; length = 0; }
-      group.push(line.words); length += line.words.length + 1;
+    for (const entry of entries) {
+      if (entry.words.length > 900) { noteFailure("单行歌词超过 900 字符，跳过翻译"); return null; }
+      if (length + entry.words.length > 900 && group.length) { groups.push(group); group = []; length = 0; }
+      group.push(entry); length += entry.words.length + 1;
     }
     if (group.length) groups.push(group);
     if (groups.length > 5) { noteFailure("歌词过长（超过 5 组），跳过翻译"); return null; }
-    const output = [];
-    for (const chunk of groups) {
-      const data = await json("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=" + encodeURIComponent(target) + "&dt=t&q=" + encodeURIComponent(chunk.join("\n")), "google");
+    async function translateChunk(chunk) {
+      const data = await json("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=" + encodeURIComponent(target) + "&dt=t&q=" + encodeURIComponent(chunk.map(entry => entry.words).join("\n")), "google");
       const translated = data?.[0]?.map(row => row?.[0] || "").join("").replace(/\r/g, "").trimEnd().split("\n");
-      if (!translated || translated.length !== chunk.length) { noteFailure("Google 返回行数不一致（原文 " + chunk.length + " 行，译文 " + (translated ? translated.length : 0) + " 行）"); return null; }
-      output.push(...translated);
+      if (translated.length === chunk.length) return translated;
+      // Google merged or split lines: retry in halves, down to single
+      // lines, instead of abandoning the whole translation.
+      if (chunk.length === 1) return [translated.join(" ").replace(/\s+/g, " ").trim()];
+      const mid = Math.ceil(chunk.length / 2);
+      return [...await translateChunk(chunk.slice(0, mid)), ...await translateChunk(chunk.slice(mid))];
     }
-    if (output.every((line, i) => line === lines[i].words)) { noteFailure("Google 返回与原文相同，未注入翻译"); return null; }
+    const output = Array(lines.length).fill("");
+    for (const chunk of groups) {
+      const translated = await translateChunk(chunk);
+      chunk.forEach((entry, i) => { output[entry.index] = translated[i] || ""; });
+    }
+    if (entries.every(entry => output[entry.index] === entry.words)) { noteFailure("Google 返回与原文相同，未注入翻译"); return null; }
     storeTrack(id, { translations: { ...(cache().tracks[id]?.translations || {}), [target]: { source, lines: output, expires: now() + 7 * DAY } } });
     return output;
   }

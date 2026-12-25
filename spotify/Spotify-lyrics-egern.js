@@ -541,6 +541,15 @@ export default async function (ctx) {
 })();
 
   const result = await donePromise;
-  if (!result || !Object.keys(result).length) return; // pass through unchanged
+  if (!result || !Object.keys(result).length) {
+    // The response body stream was already consumed via arrayBuffer();
+    // return the original bytes explicitly instead of relying on
+    // pass-through, which can deliver an empty body in Egern.
+    const headers = { ...$response.headers };
+    for (const key of Object.keys(headers)) {
+      if (["content-length", "content-encoding", "transfer-encoding", "etag"].includes(key.toLowerCase())) delete headers[key];
+    }
+    return { status: $response.status, headers, body: responseBody };
+  }
   return result;
 }

@@ -87,7 +87,7 @@ scriptings:
 - http_response:
     name: Spotify歌词滚动页
     match: ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v[0-9]+\/scroll\/spotify:[^?#]+(?:\?[^#]*)?$
-    script_url: https://raw.githubusercontent.com/Momentai77/egern-scripts/main/spotify/Spotify-lyrics-egern.js?v=1
+    script_url: https://raw.githubusercontent.com/Momentai77/egern-scripts/main/spotify/Spotify-lyrics-egern.js?v=2
     body_required: true
     binary_body: true
     max_size: 2097152
@@ -100,7 +100,7 @@ scriptings:
 - http_response:
     name: Spotify歌词补全翻译
     match: ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/[A-Za-z0-9]{22}(?:\/image\/[^/?#]+)?\/?(?:\?[^#]*)?$
-    script_url: https://raw.githubusercontent.com/Momentai77/egern-scripts/main/spotify/Spotify-lyrics-egern.js?v=1
+    script_url: https://raw.githubusercontent.com/Momentai77/egern-scripts/main/spotify/Spotify-lyrics-egern.js?v=2
     body_required: true
     binary_body: true
     max_size: 2097152
@@ -113,7 +113,7 @@ scriptings:
 - http_response:
     name: Spotify歌词元数据
     match: ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-fA-F0-9]{32})(?:\?[^#]*)?$
-    script_url: https://raw.githubusercontent.com/Momentai77/egern-scripts/main/spotify/Spotify-lyrics-egern.js?v=1
+    script_url: https://raw.githubusercontent.com/Momentai77/egern-scripts/main/spotify/Spotify-lyrics-egern.js?v=2
     body_required: true
     binary_body: true
     max_size: 2097152
@@ -126,7 +126,7 @@ scriptings:
 - http_response:
     name: Spotify歌词播放状态
     match: ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/connect-state\/v1\/devices\/[^/?#]+\/?(?:\?[^#]*)?$
-    script_url: https://raw.githubusercontent.com/Momentai77/egern-scripts/main/spotify/Spotify-lyrics-egern.js?v=1
+    script_url: https://raw.githubusercontent.com/Momentai77/egern-scripts/main/spotify/Spotify-lyrics-egern.js?v=2
     body_required: true
     binary_body: true
     max_size: 2097152

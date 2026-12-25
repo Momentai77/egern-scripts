@@ -14,7 +14,7 @@
 
 ### 百度贴吧签到
 
-自动获取 Cookie，每天 08:20 / 12:20 / 20:20 跑三次签到全部关注的贴吧防漏签（当天已全签完的后续运行静默，不刷屏；签到时间可在模块设置里改）。抓取 Cookie 和 Cookie 通知都有开关，原作者 sazs34，Surge版 [mickeu](https://github.com/mickeu/surge)，Egern版改写 [TERRIERMON](https://github.com/Momentai77/egern-scripts)。
+自动获取 Cookie，每天 00:00 抢第一签签到全部关注的贴吧，12:00 / 20:00 补跑防漏签（当天已全签完的后续运行静默，不刷屏；签到时间可在模块设置里改）。抓取 Cookie 和 Cookie 通知都有开关，原作者 sazs34，Surge版 [mickeu](https://github.com/mickeu/surge)，Egern版改写 [TERRIERMON](https://github.com/Momentai77/egern-scripts)。
 
 模块地址：`https://raw.githubusercontent.com/Momentai77/egern-scripts/main/tieba/Tieba-checkin.yaml`
 

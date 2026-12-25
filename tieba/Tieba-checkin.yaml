@@ -1,15 +1,15 @@
 name: 百度贴吧签到
 description: |-
-  每日三次自动签到全部关注的贴吧，防漏签｜Egern原生版
+  每天 00:00 抢第一签自动签到全部关注的贴吧，中午晚上补跑防漏签｜Egern原生版
   打开百度贴吧App点「我的」即可获取Cookie，支持开关抓取/通知，可自定义签到时间。
   原作者：sazs34，Surge版：mickeu https://github.com/mickeu/surge，Egern版改写：TERRIERMON https://github.com/Momentai77/egern-scripts
 compat_arguments:
-  sign_cron: '20 8,12,20 * * *'
+  sign_cron: '0 0,12,20 * * *'
 compat_arguments_schema:
   sign_cron:
     name: 签到时间
-    description: Cron表达式，默认每天 08:20 / 12:20 / 20:20 跑三次防漏签（当天已全签完的后续运行静默不刷屏）
-    default_value: '20 8,12,20 * * *'
+    description: Cron表达式，默认每天 00:00 抢第一签，12:00 / 20:00 补跑防漏签（当天已全签完的后续运行静默不刷屏）
+    default_value: '0 0,12,20 * * *'
 env_schema:
   CK_CAPTURE:
     name: 抓取Cookie

@@ -1,0 +1,50 @@
+name: 百度贴吧签到
+description: |-
+  每天 00:00 抢第一签自动签到全部关注的贴吧，中午晚上补跑防漏签｜Egern原生版
+  打开百度贴吧App点「我的」即可获取Cookie，支持开关抓取/通知，可自定义签到时间。
+  原作者：sazs34，Surge版：mickeu https://github.com/mickeu/surge，Egern版改写：TERRIERMON https://github.com/Momentai77/egern-scripts
+compat_arguments:
+  sign_cron: '0 0,12,20 * * *'
+compat_arguments_schema:
+  sign_cron:
+    name: 签到时间
+    description: Cron表达式，默认每天 00:00 抢第一签，12:00 / 20:00 补跑防漏签（当天已全签完的后续运行静默不刷屏）
+    default_value: '0 0,12,20 * * *'
+env_schema:
+  CK_CAPTURE:
+    name: 抓取Cookie
+    description: 保持打开，Cookie失效后打开贴吧App点「我的」才能自动换新
+    default_value: 'true'
+    options:
+    - 'true'
+    - 'false'
+  CK_NOTIFY:
+    name: Cookie通知
+    description: 抓到新Cookie或更新时是否弹通知（关了照样自动换新，只是不弹；签到结果通知不受影响）
+    default_value: 'true'
+    options:
+    - 'true'
+    - 'false'
+author: TERRIERMON
+icon: https://cdn.jsdelivr.net/gh/lige47/QuanX-icon-rule@main/icon/03CNSoft/baidutieba.png
+dns: {}
+
+scriptings:
+  - http_request:
+      name: '百度贴吧签到 [CK]'
+      match: '^https://((c\.tieba|tiebac)\.baidu\.com/c/s/login|tieba\.baidu\.com/)'
+      script_url: 'https://raw.githubusercontent.com/Momentai77/egern-scripts/main/tieba/tieba.js'
+      timeout: 30
+  - schedule:
+      name: '百度贴吧签到 [Sign]'
+      cron: '{{{sign_cron}}}'
+      script_url: 'https://raw.githubusercontent.com/Momentai77/egern-scripts/main/tieba/tieba.js'
+      timeout: 300
+      update_interval: 0
+
+mitm:
+  hostnames:
+    includes:
+      - c.tieba.baidu.com
+      - tiebac.baidu.com
+      - tieba.baidu.com

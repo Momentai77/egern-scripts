@@ -22,6 +22,16 @@ function notify(ctx, subtitle, body) {
   ctx.notify({ title: "拼多多打卡", subtitle: subtitle || "", body: body || "" });
 }
 
+// 开关值可能是布尔 false，也可能是字符串 "false"，还可能没传。
+// 旧写法 String(env.X || "true") 会把布尔 false 吞成 "true"，
+// 导致开关关了还弹通知——这里统一解析。
+function envFlag(ctx, key, fallback) {
+  const v = (ctx.env || {})[key];
+  if (v === undefined || v === null || v === "") return fallback;
+  if (typeof v === "boolean") return v;
+  return !/^(false|0|no|off)$/i.test(String(v).trim());
+}
+
 function parseCookie(str) {
   const map = {};
   String(str || "")
@@ -117,7 +127,7 @@ function capture(ctx) {
   if (dirty) {
     st.updatedAt = Date.now();
     save(ctx, st);
-    if (tokenChanged && String((ctx.env || {}).CK_NOTIFY || "true") !== "false") {
+    if (tokenChanged && envFlag(ctx, "CK_NOTIFY", false)) {
       notify(
         ctx,
         oldToken ? "CK 已更新" : "CK 获取成功",
@@ -415,7 +425,7 @@ async function cron(ctx) {
 
 export default async function (ctx) {
   if (ctx.request) {
-    if (String((ctx.env || {}).CK_CAPTURE || "true") === "false") return;
+    if (!envFlag(ctx, "CK_CAPTURE", true)) return;
     try {
       capture(ctx);
     } catch (e) {

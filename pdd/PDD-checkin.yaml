@@ -16,13 +16,13 @@ env:
 env_schema:
   CK_CAPTURE:
     name: 抓取CK
-    description: 关闭后不再抓取CK（需先打开一次打卡页获取CK）
+    description: 保持打开，CK过期后打开会员页才能自动换新（只在CK变化时通知，不会刷屏）
     options:
     - 'true'
     - 'false'
   CK_NOTIFY:
     name: CK通知
-    description: 第一次抓到CK时是否弹通知
+    description: 抓到新CK或CK更新时是否弹通知
     options:
     - 'true'
     - 'false'

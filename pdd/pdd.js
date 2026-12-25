@@ -66,16 +66,20 @@ function capture(ctx) {
 
   const hdrToken = String(headers.get("accesstoken") || "").trim();
   const web = st.cookies || {};
-  if (hdrToken) {
-    if (hdrToken !== oldToken) {
-      st.token = hdrToken;
-      st.cookies = st.cookies || {};
-      st.cookies.PDDAccessToken = hdrToken;
-      dirty = true;
-    }
-  } else if (!oldToken && web.PDDAccessToken) {
-    st.token = web.PDDAccessToken;
+  // 新 CK 可能出现在 accesstoken 请求头，也可能只出现在 Cookie 的
+  // PDDAccessToken 里（打开百亿补贴会员页走的就是 Cookie 这条）。
+  // 旧版只在没有旧 token 时才采纳 Cookie 里的新 token，CK 过期后
+  // 重新打开页面也换不掉旧 token——这里改为见到不同的就更新。
+  const cookieToken = String(cookieMap.PDDAccessToken || "").trim();
+  const candidateToken = hdrToken || cookieToken || String(web.PDDAccessToken || "").trim();
+  let tokenChanged = false;
+  if (candidateToken && candidateToken !== oldToken) {
+    st.token = candidateToken;
+    st.cookies = st.cookies || {};
+    st.cookies.PDDAccessToken = candidateToken;
+    delete st.tokenExpiredAt;
     dirty = true;
+    tokenChanged = true;
   }
 
   const uidMatch = url.match(/[?&]pdduid=(\d+)/);
@@ -113,8 +117,12 @@ function capture(ctx) {
   if (dirty) {
     st.updatedAt = Date.now();
     save(ctx, st);
-    if (st.token && !oldToken && String((ctx.env || {}).CK_NOTIFY || "true") !== "false") {
-      notify(ctx, "CK 获取成功", "登录凭证已自动保存，每日自动打卡");
+    if (tokenChanged && String((ctx.env || {}).CK_NOTIFY || "true") !== "false") {
+      notify(
+        ctx,
+        oldToken ? "CK 已更新" : "CK 获取成功",
+        oldToken ? "已捕获新的登录凭证，明日自动打卡恢复" : "登录凭证已自动保存，每日自动打卡"
+      );
     }
   }
 }
@@ -294,7 +302,9 @@ async function cron(ctx) {
   }
 
   if (isAuthFail(indexRes.json)) {
-    notify(ctx, "拼多多 CK 已失效", "请打开拼多多 App 或百亿补贴会员打卡页一次，自动捕获新的 CK");
+    st.tokenExpiredAt = Date.now();
+    save(ctx, st);
+    notify(ctx, "拼多多 CK 已失效", "请打开拼多多百亿补贴会员页，看到「CK 已更新」通知即恢复（抓取 CK 开关需保持打开）");
     return;
   }
   if (!indexRes.json || indexRes.json.success === false) {
@@ -350,7 +360,9 @@ async function cron(ctx) {
   }
 
   if (isAuthFail(signRes.json)) {
-    notify(ctx, "拼多多 CK 已失效", "请打开拼多多 App 或百亿补贴会员打卡页一次，自动捕获新的 CK");
+    st.tokenExpiredAt = Date.now();
+    save(ctx, st);
+    notify(ctx, "拼多多 CK 已失效", "请打开拼多多百亿补贴会员页，看到「CK 已更新」通知即恢复（抓取 CK 开关需保持打开）");
     return;
   }
   if (!signRes.json || signRes.json.success === false) {

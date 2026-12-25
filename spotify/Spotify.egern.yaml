@@ -2,6 +2,7 @@ name: Spotify Premium
 description: 会员配置、首页与播放页去广告，集成歌词补全和双语翻译。已有官方歌词优先保留；外部歌词按歌名、歌手和时长匹配（LRCLIB/网易云），翻译走 Google。更新后请停用其他 Spotify 歌词模块，避免重复处理同一接口。原作者 Reukix https://github.com/Reukix/ukix ，Egern版改写 TERRIERMON https://github.com/Momentai77
 author: Reukix
 homepage: https://github.com/Reukix/ukix
+icon: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b6/7e/e9/b67ee97c-2d08-5e8d-b010-730e05436421/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg
 compat_arguments:
   Lyrics: 'true'
   Translate: 'true'

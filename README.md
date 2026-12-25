@@ -22,8 +22,9 @@
 
 ### Spotify Premium
 
-会员配置、首页与播放页去广告，集成歌词补全和双语翻译（歌词补全/歌词翻译/翻译目标语言三个中文开关）。原作者 [Reukix](https://github.com/Reukix/ukix)，Egern版改写 [TERRIERMON](https://github.com/Momentai77/egern-scripts)，脚本为原版未改动。
+会员配置、首页与播放页去广告，集成歌词补全和双语翻译（歌词补全/歌词翻译/翻译目标语言中文开关，另有可选「翻译策略组」）。原作者 [Reukix](https://github.com/Reukix/ukix)，Egern版改写 [TERRIERMON](https://github.com/Momentai77/egern-scripts)；会员/去广告脚本为原版未改动，歌词脚本为 Egern 原生适配版（原逻辑不变，只换运行时接口，翻译失败会弹具体原因）。
 
 模块地址：`https://raw.githubusercontent.com/Momentai77/egern-scripts/main/spotify/Spotify.egern.yaml`
+
 
 安装：Egern → 工具 → 模块 → +，填入上面的地址并启用；先停用其他 Spotify 歌词模块，避免重复处理同一接口。歌词补全会把歌名/歌手发给 LRCLIB/网易云匹配、歌词文本发给 Google 翻译，不转发 Spotify token；介意可在模块设置里关掉歌词两个开关。

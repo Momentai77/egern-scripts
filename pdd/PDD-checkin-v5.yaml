@@ -1,0 +1,50 @@
+name: PDD百亿补贴会员打卡
+description: |-
+  每天 0 点打卡、12 点补跑（同日已签补跑静默，抽奖日跳过）｜Egern原生版
+  打开拼多多百亿补贴会员打卡页即可获取CK.
+  支持开关CK获取，可自定义打卡时间。原作者：怎么肥事 https://github.com/ZenmoFeiShi/Qx，Egern版改写：TERRIERMON https://github.com/Momentai77/egern-scripts
+compat_arguments:
+  sign_cron: '0 0,12 * * *'
+compat_arguments_schema:
+  sign_cron:
+    name: 打卡时间
+    description: Cron表达式，默认每天 00:00 打卡、12:00 补跑（同日已签静默）
+    default_value: '0 0,12 * * *'
+env_schema:
+  CK_CAPTURE:
+    name: 抓取CK
+    description: 保持打开，CK过期后打开会员页才能自动换新
+    default_value: 'true'
+    options:
+    - 'true'
+    - 'false'
+  CK_NOTIFY:
+    name: CK通知
+    description: 抓到新CK或CK更新时是否弹通知（默认关，关了照样自动换新，只是不弹）
+    default_value: 'false'
+    options:
+    - 'true'
+    - 'false'
+author: TERRIERMON
+icon: https://raw.githubusercontent.com/luoshenseeker/PDD_order_exporter/master/icon.png
+dns: {}
+
+scriptings:
+  - http_request:
+      name: 'PDD百亿补贴会员打卡 [CK]'
+      match: '^https://(m\.pinduoduo\.net/|api\.pinduoduo\.com/api/|mobile\.yangkeduo\.com/)'
+      script_url: 'https://raw.githubusercontent.com/Momentai77/egern-scripts/main/pdd/pdd-v5.js'
+      timeout: 30
+  - schedule:
+      name: 'PDD百亿补贴会员打卡 [Sign]'
+      cron: '{{{sign_cron}}}'
+      script_url: 'https://raw.githubusercontent.com/Momentai77/egern-scripts/main/pdd/pdd-v5.js'
+      timeout: 60
+      update_interval: 0
+
+mitm:
+  hostnames:
+    includes:
+      - m.pinduoduo.net
+      - api.pinduoduo.com
+      - mobile.yangkeduo.com

@@ -20,3 +20,19 @@
 
 安装：Egern → 工具 → 模块 → +，填入上面的地址并启用；确认 MITM 证书已安装并完全信任，然后打开百度贴吧 App 点「我的」，等「Cookie 获取成功」通知。之后可在 Egern 脚本里手动运行一次「百度贴吧签到 [Sign]」验证。
 
+
+### 中国联通 · 净化与签到
+
+中国联通 App 去广告净化 + 每日多账号自动签到，内置净化开关与签到账号管理面板（App 内「我的 → 我的订单旁 → 净化设置」，App 内保存优先于模块参数）。签到默认每天 00:00 一次（可在模块参数改签到时间；原脚本同日重复运行不重复签但每次弹通知，故不默认一天多次）。原作者 [Tag36](https://github.com/Tag36/Surge)，Egern版改写 [TERRIERMON](https://github.com/Momentai77/egern-scripts)。
+
+模块地址：`https://raw.githubusercontent.com/Momentai77/egern-scripts/main/unicom/Unicom.yaml`
+
+安装：Egern → 工具 → 模块 → +，填入上面的地址并启用；确认 MITM 证书已安装并完全信任，然后打开中国联通 App 看净化效果，再进入一次「签到」页面抓取签到凭证（等「凭证已保存」通知），之后可在 Egern 脚本里手动运行一次「中国联通签到 [Sign]」验证。
+
+### 中国移动 · 净化与签到
+
+中国移动 App 全方位去广告净化 + 每日多账号自动签到，内置「我的 → 我的服务 → 净化设置」开关与账号管理（App 内保存优先于模块参数）。签到默认每天 00:00 一次（可在模块参数改签到时间；原脚本同日重复运行不重复签但每次弹通知，故不默认一天多次）。原作者 [Tag36](https://github.com/Tag36/Surge)（原模块致谢 ccyykk666、ZenmoFeiShi），Egern版改写 [TERRIERMON](https://github.com/Momentai77/egern-scripts)。
+
+模块地址：`https://raw.githubusercontent.com/Momentai77/egern-scripts/main/cmcc/CMCC.yaml`
+
+安装：Egern → 工具 → 模块 → +，填入上面的地址并启用；确认 MITM 证书已安装并完全信任，然后打开中国移动 App 看净化效果，再进入「我的 → 签到有礼」签到页一次抓取签到凭证，之后可在 Egern 脚本里手动运行一次「中国移动签到 [Sign]」验证。

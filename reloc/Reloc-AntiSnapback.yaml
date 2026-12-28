@@ -1,0 +1,14 @@
+name: Reloc · 防回弹
+description: |
+  稳定锁定远距离坐标（>15 km）：仅屏蔽苹果 gs-loc Wi-Fi/基站辅助校验域名，可在不开启飞行模式的情况下大幅降低远距离回弹概率，不影响 Apple 地图底图、地点搜索与道路规划（请勿整段屏蔽 ls.apple.com）。
+  规则来源：Reloc App 内「防回弹代理规则」（原为 Surge 格式，Reloc 未提供 Egern 版）
+  Egern 版改写：TERRIERMON https://github.com/Momentai77/egern-scripts
+author: TERRIERMON
+icon: https://raw.githubusercontent.com/Momentai77/egern-scripts/main/reloc/reloc.png
+rules:
+  - domain:
+      match: gs-loc.apple.com
+      policy: REJECT
+  - domain:
+      match: gs-loc-cn.apple.com
+      policy: REJECT

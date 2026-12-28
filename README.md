@@ -44,3 +44,11 @@ danmu_api 本地运行版（由原作者 Loon 插件脚本转 Egern 兼容模式
 模块地址：`https://raw.githubusercontent.com/Momentai77/egern-scripts/main/danmu/Danmu.yaml`
 
 安装：Egern → 工具 → 模块 → +，填入上面的地址并启用；确认 MITM 证书已安装并完全信任，在模块设置里填好 token，然后浏览器打开 `http://danmu.loon/<token>/api/v2/search/anime?keyword=测试` 验证有返回，再把 `http://danmu.loon/<token>` 填进播放器的弹幕 API 地址。
+
+### Reloc · 防回弹
+
+稳定锁定远距离坐标（>15 km）：仅屏蔽苹果 gs-loc Wi-Fi/基站辅助校验域名（gs-loc.apple.com、gs-loc-cn.apple.com），可在不开启飞行模式的情况下大幅降低远距离回弹概率，不影响 Apple 地图。规则来源：Reloc App 内「防回弹代理规则」（原为 Surge 格式，Reloc 未提供 Egern 版），Egern版改写 [TERRIERMON](https://github.com/Momentai77/egern-scripts)。
+
+模块地址：`https://raw.githubusercontent.com/Momentai77/egern-scripts/main/reloc/Reloc-AntiSnapback.yaml`
+
+安装：Egern → 工具 → 模块 → +，填入上面的地址并启用即可（纯规则模块，无需 MITM）。

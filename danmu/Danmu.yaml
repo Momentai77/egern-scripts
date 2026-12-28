@@ -1,0 +1,49 @@
+name: 弹幕 API · 本地版
+description: |
+  danmu_api 本地运行版：假域名 danmu.loon 由脚本拦截生成弹幕响应，无需自建服务器，播放器 API 地址填 http://danmu.loon/<token>（http 非 https）。
+  参数：token 强烈建议在模块设置里改成自己的（留空用脚本默认值）；adminToken 填了才能进管理 UI（http://danmu.loon/<adminToken>/admin）改配置；sources 留空=默认4源(douban,360,renren,hanjutv)，多开逗号分隔如 bilibili,tencent,iqiyi,youku。
+  前置：Egern 开启 MITM（证书已安装并完全信任）与脚本开关；收藏每 6 小时自动刷新。限制：手机需在线且 Egern 运行；dan-any 二进制弹幕格式不支持。
+  原作者：huangxd- https://github.com/huangxd-/danmu_api （脚本由原作者构建分发，自动跟随更新）
+  Egern 版改写：TERRIERMON https://github.com/Momentai77/egern-scripts
+author: TERRIERMON
+homepage: https://github.com/huangxd-/danmu_api
+icon: https://raw.githubusercontent.com/Momentai77/egern-scripts/main/danmu/danmu.png
+compat_arguments:
+  token: ''
+  adminToken: ''
+  sources: ''
+compat_arguments_schema:
+  token:
+    name: Token
+    description: API 地址 http://danmu.loon/<token> 里的 token，强烈建议改成自己的，留空用脚本默认值
+    default_value: ''
+  adminToken:
+    name: 管理员 Token
+    description: 管理 UI/配置写入所需，留空则管理功能不可用
+    default_value: ''
+  sources:
+    name: 启用源
+    description: 留空=默认4源(douban,360,renren,hanjutv)；想多开逗号分隔如 bilibili,tencent,iqiyi,youku
+    default_value: ''
+scriptings:
+  - http_request:
+      name: 弹幕 API
+      match: '^http://danmu\.loon/'
+      script_url: https://gist.githubusercontent.com/huangxd-/efef37c0c3d7962d44fc02926e911362/raw/danmu-loon.js
+      body_required: true
+      max_size: 0
+      arguments:
+        _compat.$argument: '{"token":"{{{token}}}","adminToken":"{{{adminToken}}}","sources":"{{{sources}}}"}'
+      timeout: 60
+  - schedule:
+      name: 弹幕 API 收藏刷新
+      cron: '0 */6 * * *'
+      script_url: https://gist.githubusercontent.com/huangxd-/efef37c0c3d7962d44fc02926e911362/raw/danmu-loon.js
+      arguments:
+        _compat.$argument: '{"token":"{{{token}}}","adminToken":"{{{adminToken}}}","sources":"{{{sources}}}"}'
+      timeout: 120
+      update_interval: 0
+mitm:
+  hostnames:
+    includes:
+      - danmu.loon

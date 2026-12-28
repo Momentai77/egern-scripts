@@ -36,3 +36,11 @@
 模块地址：`https://raw.githubusercontent.com/Momentai77/egern-scripts/main/cmcc/CMCC.yaml`
 
 安装：Egern → 工具 → 模块 → +，填入上面的地址并启用；确认 MITM 证书已安装并完全信任，然后打开中国移动 App 看净化效果，再进入「我的 → 签到有礼」签到页一次抓取签到凭证，之后可在 Egern 脚本里手动运行一次「中国移动签到 [Sign]」验证。
+
+### 弹幕 API · 本地版
+
+danmu_api 本地运行版（由原作者 Loon 插件脚本转 Egern 兼容模式）：假域名 danmu.loon 由脚本拦截生成弹幕响应，无需自建服务器，播放器 API 地址填 `http://danmu.loon/<token>`。token 强烈建议在模块设置里改成自己的；adminToken 填了才能进管理 UI；sources 留空为默认 4 源。收藏每 6 小时自动刷新，脚本由原作者构建分发、自动跟随更新。原作者 [huangxd-](https://github.com/huangxd-/danmu_api)，Egern版改写 [TERRIERMON](https://github.com/Momentai77/egern-scripts)。
+
+模块地址：`https://raw.githubusercontent.com/Momentai77/egern-scripts/main/danmu/Danmu.yaml`
+
+安装：Egern → 工具 → 模块 → +，填入上面的地址并启用；确认 MITM 证书已安装并完全信任，在模块设置里填好 token，然后浏览器打开 `http://danmu.loon/<token>/api/v2/search/anime?keyword=测试` 验证有返回，再把 `http://danmu.loon/<token>` 填进播放器的弹幕 API 地址。

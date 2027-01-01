@@ -188,7 +188,7 @@ scriptings:
   - schedule:
       name: '中国联通红包抢兑 [Grab]'
       cron: '58 9,17 * * *'
-      script_url: https://raw.githubusercontent.com/Momentai77/egern-scripts/main/unicom/unicom-grab.js?v=1
+      script_url: https://raw.githubusercontent.com/Momentai77/egern-scripts/main/unicom/unicom-grab.js?v=2
       arguments:
         _compat.$argument: EnableGrab={{{EnableGrab}}}&GrabAmount={{{GrabAmount}}}
       timeout: 300

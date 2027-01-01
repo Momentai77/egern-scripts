@@ -2,7 +2,7 @@
  * 中国联通签到红包自动抢兑 (Egern 兼容模式 / Surge 语法)
  * - 复用「中国联通 · 净化与签到」已抓取的账号凭证（UNICOM_SIGN_ACCOUNTS_V1），不新增抓取
  * - 每天 09:58 / 17:58 启动，等到 10:00 / 18:00 场次整点，用红包余额抢兑话费券
- * - 面额由模块参数 GrabAmount 决定；余额不足时自动降到余额够的最大面额
+ * - 面额由模块参数 GrabAmount 决定；余额不够目标面额就不抢，不降档
  * - 请求只发往 act.10010.com，凭证只存本机
  * 接口参考：yang7758258/ohhh_QL-Script chinaUnicom.py 的抢兑逻辑
  * 作者：TERRIERMON https://github.com/Momentai77/egern-scripts
@@ -127,8 +127,8 @@ function sessionTime(timeStr) {
 }
 
 function pickPrize(items, targetAmount, balance) {
-  const cap = Math.min(targetAmount, balance);
-  const usable = items.filter((i) => i.amount <= cap + 0.001);
+  if (balance < targetAmount - 0.001) return null;
+  const usable = items.filter((i) => Math.abs(i.amount - targetAmount) < 0.001);
   if (!usable.length) return null;
   const now = Date.now();
   // 优先面额最大的；同面额优先还没开抢的最近场次
@@ -175,13 +175,13 @@ async function runAccount(acc, index, opts) {
   const label = `账号 ${index + 1}`;
   const balance = await getBalance(acc);
   if (balance === null) return `${label}：红包余额查询失败（凭证可能过期，进联通签到页刷新一次）`;
-  if (balance < 1) return `${label}：红包余额 ${balance} 元，不足 1 元，本场跳过`;
+  if (balance < opts.amount) return `${label}：红包余额 ${balance} 元，不够目标 ${opts.amount} 元，本场不抢`;
 
   const items = await getPrizeList(acc);
   if (!items.length) return `${label}：没拿到抢兑奖品列表（余额 ${balance} 元）`;
 
   const prize = pickPrize(items, opts.amount, balance);
-  if (!prize) return `${label}：余额 ${balance} 元，没有够得着的面额`;
+  if (!prize) return `${label}：余额 ${balance} 元，本场没有目标面额`;
 
   const startAt = sessionTime(prize.timeStr);
   if (startAt) {
